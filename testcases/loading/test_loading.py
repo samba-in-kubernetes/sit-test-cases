@@ -130,9 +130,11 @@ class SimpleLoadTest:
                 self.stats["read"] += 1
                 if self.testfile:
                     tfile = testhelper.get_tmp_file()
-                    with open(tfile, "wb") as fd:
-                        self.smbclient.read(file, fd)
-                    os.unlink(tfile)
+                    try:
+                        with open(tfile, "wb") as fd:
+                            self.smbclient.read(file, fd)
+                    finally:
+                        os.unlink(tfile)
                 else:
                     self.smbclient.read_text(file)
             elif op == "write":
