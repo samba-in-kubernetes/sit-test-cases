@@ -1,4 +1,4 @@
 Scripts and modules copied over from the samba source tree.
 
 At the time of copy, the samba head is at
-062dc07e9b9 (s3-libnet: avoid using lp_dns_hostname() in join code, 2025-01-14)
+bd52459b858 (CVE-2026-120378: s3:winbindd: validate sid_index before indexing lsa_RefDomainList, 2026-07-13)
